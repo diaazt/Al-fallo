@@ -15,3 +15,6 @@ createRoot(document.getElementById('root')!).render(
 if ('serviceWorker' in navigator && import.meta.env.PROD && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js').catch(() => {})
 }
+
+// Pide al navegador que no borre los datos guardados aunque falte espacio
+navigator.storage?.persist?.().catch(() => {})

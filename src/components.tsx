@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useSheetLock } from './sheetLock'
+import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useStore } from './store'
 import { MUSCLES } from './data/exercises'
@@ -51,7 +52,7 @@ export function ExercisePicker({ onPick, onClose, title = 'Agregar ejercicio', i
     pick(ex)
   }
   // Bloquea el scroll de atrás mientras está abierto
-  useEffect(() => { document.body.classList.add('no-scroll'); return () => document.body.classList.remove('no-scroll') }, [])
+  useSheetLock()
 
   // Deslizar hacia abajo desde la manija o el título para cerrar
   const onDown = (e: React.PointerEvent) => { drag.current = { y: e.clientY }; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) }

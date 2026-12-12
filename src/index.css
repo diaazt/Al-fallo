@@ -513,3 +513,16 @@ tr.k-warm td { color: var(--muted); font-style: italic; }
 .body-row small { display: block; }
 @media (prefers-reduced-motion: reduce) { .cal-day, .cal-day.on, .body-chart .ln, .body-chart .area, .body-chart circle { animation: none; } .body-chart .ln { stroke-dashoffset: 0; } }
 .rex.rex-ss { border-left: 4px solid var(--accent); padding-left: 8px; }
+
+/* iPhone: hoja estable con teclado y fondo quieto */
+html, body { overscroll-behavior: none; }
+.sheet-bg { top: var(--vv-top, 0px); bottom: auto; height: var(--vv-h, 100dvh); overscroll-behavior: contain; }
+/* Altura fija: al filtrar la lista la hoja no cambia de tamaño ni salta */
+.sheet:not(.plate-sheet) { height: min(78dvh, 720px, calc(var(--vv-h, 100dvh) - 24px)); max-height: none; }
+.picker-list { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+/* Con el teclado abierto la hoja se pega arriba del área visible */
+.kb-open .sheet-bg { align-items: flex-start; padding-top: 8px; padding-bottom: 8px; }
+.kb-open .sheet:not(.plate-sheet) { height: calc(var(--vv-h, 100dvh) - 16px); }
+.kb-open .sheet { animation: none; }
+/* Evita el zoom automático de iPhone al tocar un campo */
+.sheet .input, .sheet input { font-size: max(16px, 1em); }

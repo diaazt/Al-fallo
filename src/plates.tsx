@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useSheetLock } from './sheetLock'
+import { useState } from 'react'
 import { createPortal } from 'react-dom'
 
 const PLATES = [25, 20, 15, 10, 5, 2.5, 1.25]
@@ -21,7 +22,7 @@ export function PlateCalc({ initial, onClose }: { initial: number; onClose: () =
   const [bar, setBar] = useState(20)
   const [closing, setClosing] = useState(false)
   const close = () => { if (closing) return; setClosing(true); setTimeout(onClose, 260) }
-  useEffect(() => { document.body.classList.add('no-scroll'); return () => document.body.classList.remove('no-scroll') }, [])
+  useSheetLock()
   const { plates, rest } = platesFor(kg, bar)
   const sig = plates.join('-')
 
